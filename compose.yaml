@@ -1,0 +1,34 @@
+services:
+  windows:
+    image: dockurr/windows
+    container_name: windows-server-2019-sandbox
+    restart: unless-stopped
+
+    environment:
+      VERSION: "${WINDOWS_VERSION}"
+      USERNAME: "${WINDOWS_USERNAME}"
+      PASSWORD: "${WINDOWS_PASSWORD}"
+      LANGUAGE: "${WINDOWS_LANGUAGE}"
+      KEYBOARD: "${WINDOWS_KEYBOARD}"
+      RAM_SIZE: "${WINDOWS_RAM_SIZE}"
+      CPU_CORES: "${WINDOWS_CPU_CORES}"
+      DISK_SIZE: "${WINDOWS_DISK_SIZE}"
+
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
+
+    cap_add:
+      - NET_ADMIN
+
+    ports:
+      - "${WINDOWS_WEB_PORT}:8006"
+      - "${WINDOWS_RDP_PORT}:3389/tcp"
+      - "${WINDOWS_RDP_PORT}:3389/udp"
+      - "${WINDOWS_SSH_PORT}:22"
+
+    volumes:
+      - ${WINDOWS_STORAGE}:/storage
+      - ${WINDOWS_OEM}:/oem
+
+    stop_grace_period: 2m
